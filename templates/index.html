@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Vaidyamitra - Your Trusted Healthcare Companion{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero pattern-bg">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title" data-en="Your Trusted Healthcare Companion" data-hi="आपका विश्वसनीय स्वास्थ्य साथी">
+                Your Trusted Healthcare Companion
+            </h1>
+            <p class="hero-subtitle" data-en="Traditional Wisdom Meets Modern Healthcare" data-hi="पारंपरिक ज्ञान मिलता है आधुनिक स्वास्थ्य सेवा से">
+                Traditional Wisdom Meets Modern Healthcare
+            </p>
+            <p class="hero-description" data-en="Get personalized health advice, connect with expert doctors, and access government health schemes - all in one place. Experience the perfect blend of ancient Indian healing wisdom and modern medical science." data-hi="व्यक्तिगत स्वास्थ्य सलाह प्राप्त करें, विशेषज्ञ डॉक्टरों से जुड़ें, और सरकारी स्वास्थ्य योजनाओं तक पहुंचें - सब एक ही स्थान पर। प्राचीन भारतीय चिकित्सा ज्ञान और आधुनिक चिकित्सा विज्ञान का सही मिश्रण अनुभव करें।">
+                Get personalized health advice, connect with expert doctors, and access government health schemes - all in one place. Experience the perfect blend of ancient Indian healing wisdom and modern medical science.
+            </p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary" data-en="Get Started" data-hi="शुरू करें">
+                    <i class="fas fa-play"></i> Get Started
+                </a>
+                {% if not logged_in %}
+                <a href="{{ url_for('signup') }}" class="btn btn-secondary" data-en="Join Free" data-hi="मुफ्त में जुड़ें">
+                    <i class="fas fa-user-plus"></i> Join Free
+                </a>
+                {% else %}
+                <a href="#" class="btn btn-secondary" onclick="document.getElementById('chatbot-toggle').click()" data-en="Chat Now" data-hi="अभी चैट करें">
+                    <i class="fas fa-comments"></i> Chat Now
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="container">
+        <h2 class="section-title" data-en="Our Healthcare Services" data-hi="हमारी स्वास्थ्य सेवाएं">Our Healthcare Services</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-robot feature-icon"></i>
+                <h3 class="feature-title" data-en="AI Health Assistant" data-hi="AI स्वास्थ्य सहायक">AI Health Assistant</h3>
+                <p class="feature-description" data-en="Get instant health advice powered by AI. Our intelligent chatbot provides personalized recommendations based on your symptoms, including modern medicine, home remedies, and Ayurvedic treatments." data-hi="AI द्वारा संचालित तत्काल स्वास्थ्य सलाह प्राप्त करें। हमारा बुद्धिमान चैटबॉट आपके लक्षणों के आधार पर व्यक्तिगत सिफारिशें प्रदान करता है, जिसमें आधुनिक दवा, घरेलू उपचार और आयुर्वेदिक इलाज शामिल है।">
+                    Get instant health advice powered by AI. Our intelligent chatbot provides personalized recommendations based on your symptoms, including modern medicine, home remedies, and Ayurvedic treatments.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-user-md feature-icon"></i>
+                <h3 class="feature-title" data-en="Expert Doctors" data-hi="विशेषज्ञ डॉक्टर">Expert Doctors</h3>
+                <p class="feature-description" data-en="Connect with certified healthcare professionals across India. Browse doctor profiles, check ratings, and book consultations with specialists in various medical fields." data-hi="भारत भर के प्रमाणित स्वास्थ्य पेशेवरों से जुड़ें। डॉक्टर प्रोफाइल देखें, रेटिंग जांचें, और विभिन्न चिकित्सा क्षेत्रों के विशेषज्ञों के साथ परामर्श बुक करें।">
+                    Connect with certified healthcare professionals across India. Browse doctor profiles, check ratings, and book consultations with specialists in various medical fields.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-university feature-icon"></i>
+                <h3 class="feature-title" data-en="Government Schemes" data-hi="सरकारी योजनाएं">Government Schemes</h3>
+                <p class="feature-description" data-en="Access comprehensive information about government healthcare schemes. Learn about eligibility, benefits, and application processes for various health insurance and welfare programs." data-hi="सरकारी स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्राप्त करें। विभिन्न स्वास्थ्य बीमा और कल्याण कार्यक्रमों की पात्रता, लाभ और आवेदन प्रक्रिया के बारे में जानें।">
+                    Access comprehensive information about government healthcare schemes. Learn about eligibility, benefits, and application processes for various health insurance and welfare programs.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-leaf feature-icon"></i>
+                <h3 class="feature-title" data-en="Ayurvedic Wisdom" data-hi="आयुर्वेदिक ज्ञान">Ayurvedic Wisdom</h3>
+                <p class="feature-description" data-en="Discover ancient Indian healing practices. Get natural remedies, herbal treatments, and lifestyle recommendations based on traditional Ayurvedic principles." data-hi="प्राचीन भारतीय चिकित्सा पद्धतियों की खोज करें। पारंपरिक आयुर्वेदिक सिद्धांतों के आधार पर प्राकृतिक उपचार, हर्बल इलाज और जीवनशैली की सिफारिशें प्राप्त करें।">
+                    Discover ancient Indian healing practices. Get natural remedies, herbal treatments, and lifestyle recommendations based on traditional Ayurvedic principles.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-microphone feature-icon"></i>
+                <h3 class="feature-title" data-en="Voice Features" data-hi="आवाज़ की सुविधाएं">Voice Features</h3>
+                <p class="feature-description" data-en="Experience hands-free interaction with voice commands and audio responses. Premium users can enjoy complete voice-enabled healthcare assistance in both Hindi and English." data-hi="आवाज़ कमांड और ऑडियो प्रतिक्रियाओं के साथ हैंड्स-फ्री इंटरैक्शन का अनुभव करें। प्रीमियम उपयोगकर्ता हिंदी और अंग्रेजी दोनों में पूर्ण आवाज़-सक्षम स्वास्थ्य सहायता का आनंद ले सकते हैं।">
+                    Experience hands-free interaction with voice commands and audio responses. Premium users can enjoy complete voice-enabled healthcare assistance in both Hindi and English.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-shield-alt feature-icon"></i>
+                <h3 class="feature-title" data-en="Privacy & Security" data-hi="गोपनीयता और सुरक्षा">Privacy & Security</h3>
+                <p class="feature-description" data-en="Your health data is protected with advanced encryption. We maintain strict privacy standards and never share your personal information without consent." data-hi="आपका स्वास्थ्य डेटा उन्नत एन्क्रिप्शन के साथ सुरक्षित है। हम कड़े गोपनीयता मानकों को बनाए रखते हैं और आपकी सहमति के बिना कभी भी आपकी व्यक्तिगत जानकारी साझा नहीं करते।">
+                    Your health data is protected with advanced encryption. We maintain strict privacy standards and never share your personal information without consent.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section" style="background: linear-gradient(135deg, var(--herbal-green), var(--deep-green)); color: white; padding: 80px 0;">
+    <div class="container">
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center;">
+            <div class="stat-item">
+                <div class="stat-number" style="font-size: 3rem; font-weight: 700; margin-bottom: 10px;">1000+</div>
+                <div class="stat-label" data-en="Happy Users" data-hi="खुश उपयोगकर्ता">Happy Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="font-size: 3rem; font-weight: 700; margin-bottom: 10px;">50+</div>
+                <div class="stat-label" data-en="Expert Doctors" data-hi="विशेषज्ञ डॉक्टर">Expert Doctors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="font-size: 3rem; font-weight: 700; margin-bottom: 10px;">10+</div>
+                <div class="stat-label" data-en="Govt. Schemes" data-hi="सरकारी योजनाएं">Govt. Schemes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" style="font-size: 3rem; font-weight: 700; margin-bottom: 10px;">24/7</div>
+                <div class="stat-label" data-en="Support Available" data-hi="सहायता उपलब्ध">Support Available</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works" style="padding: 80px 0; background: var(--cream);">
+    <div class="container">
+        <h2 class="section-title" data-en="How Vaidyamitra Works" data-hi="वैद्य मित्र कैसे काम करता है">How Vaidyamitra Works</h2>
+        
+        <div class="steps-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
+            <div class="step-card" style="text-align: center; padding: 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light);">
+                <div class="step-number" style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--saffron), var(--turmeric)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">1</div>
+                <h3 class="step-title" data-en="Describe Your Symptoms" data-hi="अपने लक्षण बताएं">Describe Your Symptoms</h3>
+                <p class="step-description" data-en="Tell our AI assistant about your health concerns using text or voice input in your preferred language." data-hi="अपनी पसंदीदा भाषा में टेक्स्ट या आवाज़ इनपुट का उपयोग करके हमारे AI सहायक को अपनी स्वास्थ्य संबंधी चिंताओं के बारे में बताएं।">Tell our AI assistant about your health concerns using text or voice input in your preferred language.</p>
+            </div>
+            
+            <div class="step-card" style="text-align: center; padding: 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light);">
+                <div class="step-number" style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--herbal-green), var(--deep-green)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">2</div>
+                <h3 class="step-title" data-en="Get Personalized Advice" data-hi="व्यक्तिगत सलाह प्राप्त करें">Get Personalized Advice</h3>
+                <p class="step-description" data-en="Receive comprehensive recommendations including medications, home remedies, Ayurvedic treatments, and lifestyle suggestions." data-hi="दवाएं, घरेलू उपचार, आयुर्वेदिक इलाज और जीवनशैली के सुझाव सहित व्यापक सिफारिशें प्राप्त करें।">Receive comprehensive recommendations including medications, home remedies, Ayurvedic treatments, and lifestyle suggestions.</p>
+            </div>
+            
+            <div class="step-card" style="text-align: center; padding: 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light);">
+                <div class="step-number" style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--copper-tone), var(--dark-copper)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin: 0 auto 20px;">3</div>
+                <h3 class="step-title" data-en="Connect with Experts" data-hi="विशेषज्ञों से जुड़ें">Connect with Experts</h3>
+                <p class="step-description" data-en="If needed, connect with our network of certified doctors for professional consultation and further treatment." data-hi="यदि आवश्यक हो, तो पेशेवर परामर्श और आगे के इलाज के लिए हमारे प्रमाणित डॉक्टरों के नेटवर्क से जुड़ें।">If needed, connect with our network of certified doctors for professional consultation and further treatment.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials" style="padding: 80px 0; background: white;">
+    <div class="container">
+        <h2 class="section-title" data-en="What Our Users Say" data-hi="हमारे उपयोगकर्ता क्या कहते हैं">What Our Users Say</h2>
+        
+        <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px;">
+            <div class="testimonial-card" style="padding: 30px; background: var(--cream); border-radius: 15px; border-left: 5px solid var(--saffron);">
+                <div class="testimonial-content">
+                    <p style="font-style: italic; margin-bottom: 20px; line-height: 1.8;">"Vaidyamitra has been a lifesaver! The AI chatbot gave me instant relief suggestions for my headache, and the home remedies actually worked. Highly recommended!"</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; gap: 15px;">
+                        <div class="author-avatar" style="width: 50px; height: 50px; background: var(--herbal-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">P</div>
+                        <div>
+                            <div class="author-name" style="font-weight: 600; color: var(--herbal-green);">Priya Sharma</div>
+                            <div class="author-location" style="color: var(--gray); font-size: 0.9rem;">Mumbai, Maharashtra</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card" style="padding: 30px; background: var(--cream); border-radius: 15px; border-left: 5px solid var(--copper-tone);">
+                <div class="testimonial-content">
+                    <p style="font-style: italic; margin-bottom: 20px; line-height: 1.8;">"The government schemes section helped me understand and apply for Ayushman Bharat. The step-by-step guidance was very helpful."</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; gap: 15px;">
+                        <div class="author-avatar" style="width: 50px; height: 50px; background: var(--copper-tone); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">R</div>
+                        <div>
+                            <div class="author-name" style="font-weight: 600; color: var(--herbal-green);">Rajesh Kumar</div>
+                            <div class="author-location" style="color: var(--gray); font-size: 0.9rem;">Delhi, India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card" style="padding: 30px; background: var(--cream); border-radius: 15px; border-left: 5px solid var(--herbal-green);">
+                <div class="testimonial-content">
+                    <p style="font-style: italic; margin-bottom: 20px; line-height: 1.8;">"Love the bilingual support! I can ask questions in Hindi and get answers that include both modern medicine and traditional Ayurvedic treatments."</p>
+                    <div class="testimonial-author" style="display: flex; align-items: center; gap: 15px;">
+                        <div class="author-avatar" style="width: 50px; height: 50px; background: var(--herbal-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">A</div>
+                        <div>
+                            <div class="author-name" style="font-weight: 600; color: var(--herbal-green);">Anita Patel</div>
+                            <div class="author-location" style="color: var(--gray); font-size: 0.9rem;">Ahmedabad, Gujarat</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" style="background: linear-gradient(135deg, var(--saffron), var(--turmeric)); color: white; padding: 80px 0; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;" data-en="Start Your Health Journey Today" data-hi="आज ही अपनी स्वास्थ्य यात्रा शुरू करें">Start Your Health Journey Today</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;" data-en="Join thousands of users who trust Vaidyamitra for their healthcare needs. Get started for free!" data-hi="हजारों उपयोगकर्ताओं में शामिल हों जो अपनी स्वास्थ्य आवश्यकताओं के लिए वैद्यमित्र पर भरोसा करते हैं। मुफ्त में शुरुआत करें!">Join thousands of users who trust Vaidyamitra for their healthcare needs. Get started for free!</p>
+        
+        <div class="cta-buttons" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            {% if not logged_in %}
+            <a href="{{ url_for('signup') }}" class="btn" style="background: white; color: var(--herbal-green); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: var(--transition-fast);" data-en="Sign Up Free" data-hi="मुफ्त साइन अप करें">
+                <i class="fas fa-user-plus"></i> Sign Up Free
+            </a>
+            {% else %}
+            <button onclick="document.getElementById('chatbot-toggle').click()" class="btn" style="background: white; color: var(--herbal-green); padding: 15px 30px; border-radius: 30px; border: none; font-weight: 600; cursor: pointer; transition: var(--transition-fast);" data-en="Start Chatting" data-hi="चैट शुरू करें">
+                <i class="fas fa-comments"></i> Start Chatting
+            </button>
+            {% endif %}
+            <a href="{{ url_for('doctors') }}" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: var(--transition-fast);" data-en="Find Doctors" data-hi="डॉक्टर खोजें">
+                <i class="fas fa-stethoscope"></i> Find Doctors
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

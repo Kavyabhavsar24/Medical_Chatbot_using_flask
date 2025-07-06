@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Government Health Schemes - Vaidyamitra{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="page-hero" style="background: linear-gradient(135deg, var(--saffron), var(--turmeric)); color: white; padding: 80px 0; text-align: center;">
+    <div class="container">
+        <h1 style="font-family: var(--font-primary); font-size: 3rem; margin-bottom: 20px;" data-en="Government Health Schemes" data-hi="सरकारी स्वास्थ्य योजनाएं">Government Health Schemes</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;" data-en="Explore comprehensive healthcare schemes and benefits provided by the Government of India" data-hi="भारत सरकार द्वारा प्रदान की गई व्यापक स्वास्थ्य योजनाओं और लाभों का पता लगाएं">Explore comprehensive healthcare schemes and benefits provided by the Government of India</p>
+    </div>
+</section>
+
+<!-- Introduction Section -->
+<section class="intro-section" style="padding: 60px 0; background: var(--cream);">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="font-family: var(--font-primary); color: var(--herbal-green); margin-bottom: 30px; font-size: 2.2rem;" data-en="Healthcare for Every Indian" data-hi="हर भारतीय के लिए स्वास्थ्य सेवा">Healthcare for Every Indian</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--dark-gray); margin-bottom: 40px;" data-en="The Government of India has launched several healthcare schemes to ensure that quality medical treatment is accessible and affordable for all citizens. These schemes provide comprehensive coverage, financial protection, and promote health and wellness across the nation." data-hi="भारत सरकार ने यह सुनिश्चित करने के लिए कई स्वास्थ्य योजनाएं शुरू की हैं कि गुणवत्तापूर्ण चिकित्सा उपचार सभी नागरिकों के लिए सुलभ और किफायती हो। ये योजनाएं व्यापक कवरेज, वित्तीय सुरक्षा प्रदान करती हैं और पूरे देश में स्वास्थ्य और कल्याण को बढ़ावा देती हैं।">The Government of India has launched several healthcare schemes to ensure that quality medical treatment is accessible and affordable for all citizens. These schemes provide comprehensive coverage, financial protection, and promote health and wellness across the nation.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 15px; box-shadow: var(--shadow-light);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--saffron); margin-bottom: 10px;">50Cr+</div>
+                    <div style="color: var(--gray);" data-en="Beneficiaries Covered" data-hi="लाभार्थी कवर">Beneficiaries Covered</div>
+                </div>
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 15px; box-shadow: var(--shadow-light);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--herbal-green); margin-bottom: 10px;">₹5L</div>
+                    <div style="color: var(--gray);" data-en="Max Coverage" data-hi="अधिकतम कवरेज">Max Coverage</div>
+                </div>
+                <div style="text-align: center; padding: 20px; background: white; border-radius: 15px; box-shadow: var(--shadow-light);">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--copper-tone); margin-bottom: 10px;">1500+</div>
+                    <div style="color: var(--gray);" data-en="Treatments Covered" data-hi="उपचार कवर">Treatments Covered</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Schemes Grid -->
+<section class="schemes-section" style="padding: 80px 0; background: white;">
+    <div class="container">
+        <h2 class="section-title" data-en="Available Health Schemes" data-hi="उपलब्ध स्वास्थ्य योजनाएं">Available Health Schemes</h2>
+        
+        <div class="schemes-grid">
+            {% for scheme in schemes %}
+            <div class="scheme-card">
+                <div class="scheme-header" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--saffron), var(--turmeric)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-hand-holding-medical" style="color: white; font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                        <h3 class="scheme-title">{{ scheme.name }}</h3>
+                        <div style="color: var(--gray); font-size: 0.9rem;" data-en="Government of India Scheme" data-hi="भारत सरकार की योजना">Government of India Scheme</div>
+                    </div>
+                </div>
+                
+                <p class="scheme-description">{{ scheme.description }}</p>
+                
+                <div class="scheme-details">
+                    <div class="scheme-detail">
+                        <div class="scheme-detail-title" data-en="Eligibility" data-hi="पात्रता">Eligibility</div>
+                        <div>{{ scheme.eligibility }}</div>
+                    </div>
+                    
+                    <div class="scheme-detail">
+                        <div class="scheme-detail-title" data-en="Benefits" data-hi="लाभ">Benefits</div>
+                        <div>{{ scheme.benefits }}</div>
+                    </div>
+                    
+                    <div class="scheme-detail">
+                        <div class="scheme-detail-title" data-en="Application Process" data-hi="आवेदन प्रक्रिया">Application Process</div>
+                        <div>{{ scheme.application_process }}</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; display: flex; gap: 15px; align-items: center;">
+                    <a href="{{ scheme.website_url }}" target="_blank" class="scheme-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span data-en="Apply Online" data-hi="ऑनलाइन आवेदन करें">Apply Online</span>
+                    </a>
+                    
+                    <button onclick="getMoreInfo('{{ scheme.name }}')" style="background: var(--cream); color: var(--herbal-green); border: 2px solid var(--herbal-green); padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition-fast);">
+                        <i class="fas fa-info-circle"></i>
+                        <span data-en="Get Help" data-hi="सहायता प्राप्त करें">Get Help</span>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How to Apply Section -->
+<section class="how-to-apply" style="padding: 80px 0; background: var(--ivory);">
+    <div class="container">
+        <h2 class="section-title" data-en="How to Apply for Schemes" data-hi="योजनाओं के लिए आवेदन कैसे करें">How to Apply for Schemes</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
+            <div class="step-card" style="text-align: center; padding: 40px 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light); position: relative;">
+                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; background: var(--saffron); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">1</div>
+                <div style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--saffron), var(--turmeric)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 20px auto 25px;">
+                    <i class="fas fa-file-alt" style="font-size: 2rem; color: white;"></i>
+                </div>
+                <h3 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Check Eligibility" data-hi="पात्रता जांचें">Check Eligibility</h3>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Review the eligibility criteria for each scheme to ensure you qualify for the benefits." data-hi="लाभों के लिए आप योग्य हैं यह सुनिश्चित करने के लिए प्रत्येक योजना के लिए पात्रता मानदंड की समीक्षा करें।">Review the eligibility criteria for each scheme to ensure you qualify for the benefits.</p>
+            </div>
+            
+            <div class="step-card" style="text-align: center; padding: 40px 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light); position: relative;">
+                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; background: var(--herbal-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">2</div>
+                <div style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--herbal-green), var(--deep-green)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 20px auto 25px;">
+                    <i class="fas fa-folder-open" style="font-size: 2rem; color: white;"></i>
+                </div>
+                <h3 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Gather Documents" data-hi="दस्तावेज़ इकट्ठे करें">Gather Documents</h3>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Collect all required documents including Aadhaar card, income certificate, and other relevant papers." data-hi="आधार कार्ड, आय प्रमाण पत्र और अन्य संबंधित कागजात सहित सभी आवश्यक दस्तावेज़ एकत्रित करें।">Collect all required documents including Aadhaar card, income certificate, and other relevant papers.</p>
+            </div>
+            
+            <div class="step-card" style="text-align: center; padding: 40px 30px; background: white; border-radius: 20px; box-shadow: var(--shadow-light); position: relative;">
+                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; background: var(--copper-tone); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">3</div>
+                <div style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--copper-tone), var(--dark-copper)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 20px auto 25px;">
+                    <i class="fas fa-laptop" style="font-size: 2rem; color: white;"></i>
+                </div>
+                <h3 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Apply Online" data-hi="ऑनलाइन आवेदन करें">Apply Online</h3>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Visit the official website and fill out the application form with accurate information." data-hi="आधिकारिक वेबसाइट पर जाएं और सटीक जानकारी के साथ आवेदन फॉर्म भरें।">Visit the official website and fill out the application form with accurate information.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" style="padding: 80px 0; background: white;">
+    <div class="container">
+        <h2 class="section-title" data-en="Frequently Asked Questions" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently Asked Questions</h2>
+        
+        <div style="max-width: 800px; margin: 0 auto; margin-top: 60px;">
+            <div class="faq-item" style="margin-bottom: 20px; border: 2px solid var(--cream); border-radius: 15px; overflow: hidden;">
+                <div class="faq-question" onclick="toggleFAQ(this)" style="padding: 20px; background: var(--cream); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--herbal-green);">
+                    <span data-en="Who is eligible for Ayushman Bharat scheme?" data-hi="आयुष्मान भारत योजना के लिए कौन पात्र है?">Who is eligible for Ayushman Bharat scheme?</span>
+                    <i class="fas fa-chevron-down" style="transition: var(--transition-fast);"></i>
+                </div>
+                <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+                    <div style="padding: 20px 0; border-top: 1px solid #e0e0e0;">
+                        <p data-en="Families identified through Socio-Economic Caste Census (SECC) 2011 database are eligible. This includes rural families with specific deprivation criteria and identified occupational category families in urban areas." data-hi="सामाजिक-आर्थिक जाति जनगणना (SECC) 2011 डेटाबेस के माध्यम से पहचाने गए परिवार पात्र हैं। इसमें विशिष्ट वंचना मानदंडों वाले ग्रामीण परिवार और शहरी क्षेत्रों में पहचाने गए व्यावसायिक श्रेणी परिवार शामिल हैं।">Families identified through Socio-Economic Caste Census (SECC) 2011 database are eligible. This includes rural families with specific deprivation criteria and identified occupational category families in urban areas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item" style="margin-bottom: 20px; border: 2px solid var(--cream); border-radius: 15px; overflow: hidden;">
+                <div class="faq-question" onclick="toggleFAQ(this)" style="padding: 20px; background: var(--cream); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--herbal-green);">
+                    <span data-en="How can I check if my family is covered under any scheme?" data-hi="मैं कैसे जांच सकता हूं कि मेरा परिवार किसी योजना के तहत कवर है या नहीं?">How can I check if my family is covered under any scheme?</span>
+                    <i class="fas fa-chevron-down" style="transition: var(--transition-fast);"></i>
+                </div>
+                <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+                    <div style="padding: 20px 0; border-top: 1px solid #e0e0e0;">
+                        <p data-en="You can check your eligibility by visiting the official websites of respective schemes or by visiting Common Service Centers (CSCs) with your Aadhaar card and other identification documents." data-hi="आप संबंधित योजनाओं की आधिकारिक वेबसाइटों पर जाकर या अपने आधार कार्ड और अन्य पहचान दस्तावेजों के साथ सामान्य सेवा केंद्रों (CSCs) में जाकर अपनी पात्रता की जांच कर सकते हैं।">You can check your eligibility by visiting the official websites of respective schemes or by visiting Common Service Centers (CSCs) with your Aadhaar card and other identification documents.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item" style="margin-bottom: 20px; border: 2px solid var(--cream); border-radius: 15px; overflow: hidden;">
+                <div class="faq-question" onclick="toggleFAQ(this)" style="padding: 20px; background: var(--cream); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--herbal-green);">
+                    <span data-en="What documents are required for application?" data-hi="आवेदन के लिए कौन से दस्तावेज़ आवश्यक हैं?">What documents are required for application?</span>
+                    <i class="fas fa-chevron-down" style="transition: var(--transition-fast);"></i>
+                </div>
+                <div class="faq-answer" style="padding: 0 20px; max-height: 0; overflow: hidden; transition: all 0.3s ease;">
+                    <div style="padding: 20px 0; border-top: 1px solid #e0e0e0;">
+                        <p data-en="Common documents include Aadhaar card, income certificate, ration card, bank account details, passport-size photographs, and specific documents based on the scheme requirements." data-hi="सामान्य दस्तावेज़ों में आधार कार्ड, आय प्रमाण पत्र, राशन कार्ड, बैंक खाता विवरण, पासपोर्ट आकार की फोटो और योजना आवश्यकताओं के आधार पर विशिष्ट दस्तावेज़ शामिल हैं।">Common documents include Aadhaar card, income certificate, ration card, bank account details, passport-size photographs, and specific documents based on the scheme requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Help Section -->
+<section class="help-section" style="padding: 80px 0; background: linear-gradient(135deg, var(--herbal-green), var(--deep-green)); color: white; text-align: center;">
+    <div class="container">
+        <h2 style="font-family: var(--font-primary); font-size: 2.5rem; margin-bottom: 20px;" data-en="Need Help with Applications?" data-hi="आवेदन में सहायता चाहिए?">Need Help with Applications?</h2>
+        <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;" data-en="Our AI assistant can guide you through the application process and help you understand scheme benefits." data-hi="हमारा AI सहायक आवेदन प्रक्रिया के माध्यम से आपका मार्गदर्शन कर सकता है और योजना लाभों को समझने में आपकी सहायता कर सकता है।">Our AI assistant can guide you through the application process and help you understand scheme benefits.</p>
+        
+        <button onclick="document.getElementById('chatbot-toggle').click()" class="btn" style="background: white; color: var(--herbal-green); padding: 15px 30px; border-radius: 30px; border: none; font-weight: 600; cursor: pointer; font-size: 1.1rem; transition: var(--transition-fast);">
+            <i class="fas fa-robot"></i>
+            <span data-en="Chat with AI Assistant" data-hi="AI सहायक से चैट करें">Chat with AI Assistant</span>
+        </button>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleFAQ(element) {
+    const answer = element.nextElementSibling;
+    const icon = element.querySelector('i');
+    
+    if (answer.style.maxHeight === '0px' || !answer.style.maxHeight) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+    } else {
+        answer.style.maxHeight = '0px';
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+function getMoreInfo(schemeName) {
+    const message = isHindi ? 
+        `${schemeName} के बारे में अधिक जानकारी के लिए हमारे AI सहायक से चैट करें।` :
+        `Chat with our AI assistant for more information about ${schemeName}.`;
+    
+    showNotification(message, 'info');
+    
+    // Open chatbot after a short delay
+    setTimeout(() => {
+        document.getElementById('chatbot-toggle').click();
+        
+        // Pre-fill message about the scheme
+        setTimeout(() => {
+            const chatInput = document.getElementById('chatbot-input');
+            if (chatInput) {
+                chatInput.value = isHindi ? 
+                    `${schemeName} के बारे में बताएं` :
+                    `Tell me about ${schemeName}`;
+            }
+        }, 500);
+    }, 1000);
+}
+
+// Add hover effects to scheme cards
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.scheme-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(5px)';
+            this.style.boxShadow = 'var(--shadow-heavy)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.boxShadow = 'var(--shadow-light)';
+        });
+    });
+    
+    // Add hover effects to step cards
+    document.querySelectorAll('.step-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+            this.style.boxShadow = 'var(--shadow-heavy)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = 'var(--shadow-light)';
+        });
+    });
+});
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.step-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.faq-question:hover {
+    background: var(--ivory);
+}
+
+@media (max-width: 768px) {
+    .page-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .intro-section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .step-card {
+        padding: 30px 20px;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vaidyamitra - Your Healthcare Companion{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Additional page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Language & Auth Toggle -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="language-toggle">
+                    <button id="lang-toggle" class="lang-btn">
+                        <i class="fas fa-language"></i>
+                        <span class="lang-text">हिंदी</span>
+                    </button>
+                </div>
+                <div class="auth-links">
+                    {% if logged_in %}
+                        <span class="welcome-text">Welcome, {{ session.username }}!</span>
+                        {% if premium %}
+                            <span class="premium-badge"><i class="fas fa-crown"></i> Premium</span>
+                        {% else %}
+                            <a href="{{ url_for('upgrade_premium') }}" class="premium-link">Upgrade to Premium</a>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}" class="auth-link">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="auth-link">Login</a>
+                        <a href="{{ url_for('signup') }}" class="auth-link signup-btn">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span class="logo-text">
+                        <span class="logo-sanskrit">वैद्य मित्र</span>
+                        <span class="logo-english">Vaidyamitra</span>
+                    </span>
+                </div>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="{{ url_for('index') }}" class="nav-link" data-en="Home" data-hi="मुख्य">Home</a></li>
+                    <li><a href="{{ url_for('about') }}" class="nav-link" data-en="About" data-hi="हमारे बारे में">About</a></li>
+                    <li><a href="{{ url_for('services') }}" class="nav-link" data-en="Services" data-hi="सेवाएं">Services</a></li>
+                    <li><a href="{{ url_for('doctors') }}" class="nav-link" data-en="Doctors" data-hi="डॉक्टर">Doctors</a></li>
+                    <li><a href="{{ url_for('govt_schemes') }}" class="nav-link" data-en="Govt. Schemes" data-hi="सरकारी योजनाएं">Govt. Schemes</a></li>
+                    <li><a href="{{ url_for('contact') }}" class="nav-link" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="flash-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title" data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}" data-en="Home" data-hi="मुख्य">Home</a></li>
+                        <li><a href="{{ url_for('about') }}" data-en="About" data-hi="हमारे बारे में">About</a></li>
+                        <li><a href="{{ url_for('services') }}" data-en="Services" data-hi="सेवाएं">Services</a></li>
+                        <li><a href="{{ url_for('doctors') }}" data-en="Doctors" data-hi="डॉक्टर">Doctors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title" data-en="Healthcare" data-hi="स्वास्थ्य सेवा">Healthcare</h3>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('govt_schemes') }}" data-en="Government Schemes" data-hi="सरकारी योजनाएं">Government Schemes</a></li>
+                        <li><a href="#" data-en="Emergency Care" data-hi="आपातकालीन देखभाल">Emergency Care</a></li>
+                        <li><a href="#" data-en="Health Tips" data-hi="स्वास्थ्य सुझाव">Health Tips</a></li>
+                        <li><a href="#" data-en="Preventive Care" data-hi="बचाव की देखभाल">Preventive Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title" data-en="Contact Info" data-hi="संपर्क जानकारी">Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +91-1800-HEALTH</p>
+                        <p><i class="fas fa-envelope"></i> support@vaidyamitra.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title" data-en="Follow Us" data-hi="हमारा अनुसरण करें">Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vaidyamitra. <span data-en="All rights reserved." data-hi="सभी अधिकार सुरक्षित।">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Button -->
+    <div class="chatbot-float">
+        <button id="chatbot-toggle" class="chatbot-btn">
+            <i class="fas fa-comments"></i>
+            <span class="chatbot-text" data-en="Chat" data-hi="चैट">Chat</span>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="chatbot-modal">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <h3 class="chatbot-title" data-en="Vaidyamitra Health Assistant" data-hi="वैद्य मित्र स्वास्थ्य सहायक">Vaidyamitra Health Assistant</h3>
+                <button id="chatbot-close" class="chatbot-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <span data-en="Hello! I'm your healthcare assistant. How can I help you today?" data-hi="नमस्ते! मैं आपका स्वास्थ्य सहायक हूं। आज मैं आपकी कैसे मदद कर सकता हूं?">Hello! I'm your healthcare assistant. How can I help you today?</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-area">
+                <div class="input-controls">
+                    <input type="text" id="chatbot-input" placeholder="Type your health question..." data-en-placeholder="Type your health question..." data-hi-placeholder="अपना स्वास्थ्य प्रश्न टाइप करें...">
+                    <button id="voice-toggle" class="voice-btn" title="Voice Input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="send-message" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                {% if premium %}
+                <div class="voice-controls">
+                    <button id="voice-response-toggle" class="voice-response-btn">
+                        <i class="fas fa-volume-up"></i>
+                        <span data-en="Voice Response" data-hi="ध्वनि उत्तर">Voice Response</span>
+                    </button>
+                </div>
+                {% else %}
+                <div class="premium-notice">
+                    <small data-en="Voice features available for premium users" data-hi="प्रीमियम उपयोगकर्ताओं के लिए ध्वनि सुविधाएं उपलब्ध">Voice features available for premium users</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <!-- Additional page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,256 +1,436 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash
+from werkzeug.security import generate_password_hash, check_password_hash
+import sqlite3
+import os
+import json
+from datetime import datetime
+import random
+import re
+
 app = Flask(__name__)
+app.secret_key = 'vaidyamitra_secret_key_2024'
 
-# Medical chatbot logic
-class MedicalChatbot:
+# Database initialization
+def init_db():
+    conn = sqlite3.connect('vaidyamitra.db')
+    cursor = conn.cursor()
+    
+    # Users table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL,
+            is_premium INTEGER DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    
+    # Doctors table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS doctors (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            specialty TEXT NOT NULL,
+            location TEXT NOT NULL,
+            contact TEXT,
+            rating REAL DEFAULT 0.0,
+            image_url TEXT,
+            consultation_fee INTEGER
+        )
+    ''')
+    
+    # Government schemes table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS govt_schemes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            description TEXT,
+            eligibility TEXT,
+            benefits TEXT,
+            application_process TEXT,
+            website_url TEXT
+        )
+    ''')
+    
+    # Chat history table
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS chat_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            message TEXT NOT NULL,
+            response TEXT NOT NULL,
+            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users (id)
+        )
+    ''')
+    
+    # Insert sample data if tables are empty
+    cursor.execute('SELECT COUNT(*) FROM doctors')
+    if cursor.fetchone()[0] == 0:
+        doctors_data = [
+            ('Dr. Rajesh Sharma', 'Cardiologist', 'Mumbai', '+91-9876543210', 4.8, '/static/images/doctor1.jpg', 800),
+            ('Dr. Priya Patel', 'Gynecologist', 'Delhi', '+91-9876543211', 4.7, '/static/images/doctor2.jpg', 700),
+            ('Dr. Amit Singh', 'General Medicine', 'Bangalore', '+91-9876543212', 4.6, '/static/images/doctor3.jpg', 500),
+            ('Dr. Sunita Gupta', 'Pediatrician', 'Chennai', '+91-9876543213', 4.9, '/static/images/doctor4.jpg', 600),
+            ('Dr. Vikram Mehta', 'Orthopedic', 'Kolkata', '+91-9876543214', 4.5, '/static/images/doctor5.jpg', 900),
+            ('Dr. Kavita Rao', 'Dermatologist', 'Hyderabad', '+91-9876543215', 4.7, '/static/images/doctor6.jpg', 650)
+        ]
+        cursor.executemany('INSERT INTO doctors (name, specialty, location, contact, rating, image_url, consultation_fee) VALUES (?, ?, ?, ?, ?, ?, ?)', doctors_data)
+    
+    cursor.execute('SELECT COUNT(*) FROM govt_schemes')
+    if cursor.fetchone()[0] == 0:
+        schemes_data = [
+            ('Ayushman Bharat', 'Provides health insurance coverage of up to ₹5 lakh per family per year', 'Economically weaker sections', 'Free healthcare, cashless treatment', 'Apply through Common Service Centers', 'https://pmjay.gov.in/'),
+            ('Pradhan Mantri Suraksha Bima Yojana', 'Accident insurance scheme', 'All bank account holders aged 18-70', '₹2 lakh accidental death coverage', 'Through participating banks', 'https://www.jansuraksha.gov.in/'),
+            ('Pradhan Mantri Jeevan Jyoti Bima Yojana', 'Life insurance scheme', 'All bank account holders aged 18-50', '₹2 lakh life coverage', 'Auto-debit through bank account', 'https://www.jansuraksha.gov.in/'),
+            ('National Health Mission', 'Provides healthcare services in rural and urban areas', 'All citizens', 'Free treatment, maternal health services', 'Through government hospitals', 'https://nhm.gov.in/'),
+            ('CGHS (Central Government Health Scheme)', 'Healthcare scheme for central government employees', 'Central govt employees and pensioners', 'Cashless treatment', 'Through CGHS dispensaries', 'https://cghs.gov.in/'),
+            ('Employee State Insurance Scheme', 'Medical care and cash benefits to employees', 'Employees earning up to ₹25,000', 'Medical treatment, cash benefits', 'Through employers', 'https://www.esic.in/')
+        ]
+        cursor.executemany('INSERT INTO govt_schemes (name, description, eligibility, benefits, application_process, website_url) VALUES (?, ?, ?, ?, ?, ?)', schemes_data)
+    
+    conn.commit()
+    conn.close()
+
+# Enhanced Medical Chatbot
+class VaidyamitraChatbot:
     def __init__(self):
-        # Dictionary with multiple conditions, medications, precautions, and diet suggestions
         self.conditions = {
-    'fever': {
-        'medications': {
-            'paracetamol': {
-                'dosage': '500mg every 6 hours',
-                'link': 'https://www.onebharatpharmacy.com/product/product_details/911/paracip-500-tablet?srsltid=AfmBOoowBZRJXaVOpqT-CYPFdOJIddc6rWwtXYqjPTE7zKT1bBBZ62kbYrU'
+            'fever': {
+                'medications': {
+                    'paracetamol': {
+                        'dosage': '500mg every 6 hours',
+                        'link': 'https://www.onebharatpharmacy.com/product/product_details/911/paracip-500-tablet'
+                    }
+                },
+                'home_remedies': 'Drink tulsi tea, ginger water, and rest. Apply wet cloth on forehead.',
+                'ayurvedic': 'Take Sudarshan churna with warm water. Use turmeric milk before sleep.',
+                'precautions': 'Stay hydrated, take rest, avoid cold beverages.',
+                'diet': 'Eat light food, drink plenty of fluids, avoid spicy and fried foods.',
+                'if_not_working': 'If symptoms persist or worsen (e.g., high fever, trouble breathing), consult a doctor.'
+            },
+            'headache': {
+                'medications': {
+                    'ibuprofen': {
+                        'dosage': '400mg every 8 hours',
+                        'link': 'https://www.google.com/search?q=ibuprofen'
+                    }
+                },
+                'home_remedies': 'Apply peppermint oil on temples, drink adequate water, and rest in dark room.',
+                'ayurvedic': 'Massage with warm sesame oil. Take Brahmi and Shankhpushpi powder.',
+                'precautions': 'Avoid bright light, rest in a quiet environment.',
+                'diet': 'Stay hydrated, avoid caffeine and processed foods.',
+                'if_not_working': 'If the headache becomes severe or persists, consult a doctor.'
+            },
+            'cold': {
+                'medications': {
+                    'antihistamine': {
+                        'dosage': '10mg once daily',
+                        'link': 'https://www.google.com/search?q=antihistamine'
+                    }
+                },
+                'home_remedies': 'Steam inhalation with eucalyptus oil, warm salt water gargling.',
+                'ayurvedic': 'Chyawanprash twice daily. Drink ginger-honey-lemon tea.',
+                'precautions': 'Keep warm, avoid cold drinks, stay hydrated.',
+                'diet': 'Drink warm fluids, eat light soups, avoid dairy products.',
+                'if_not_working': 'If the cold persists for more than 10 days or symptoms worsen, consult a doctor.'
+            },
+            'cough': {
+                'medications': {
+                    'cough syrup': {
+                        'dosage': 'Take 5ml 2-3 times daily',
+                        'link': 'https://www.google.com/search?q=cough+syrup'
+                    }
+                },
+                'home_remedies': 'Honey with warm water, ginger tea, steam inhalation.',
+                'ayurvedic': 'Sitopladi churna with honey. Drink turmeric milk with black pepper.',
+                'precautions': 'Avoid cold air, drink warm fluids, avoid smoking.',
+                'diet': 'Consume warm soups and teas, avoid cold beverages, stay hydrated.',
+                'if_not_working': 'If the cough lasts more than 3 weeks or worsens, consult a doctor.'
+            },
+            'stomach pain': {
+                'medications': {
+                    'antacid': {
+                        'dosage': 'as per need',
+                        'link': 'https://www.google.com/search?q=antacid'
+                    }
+                },
+                'home_remedies': 'Drink warm water with cumin seeds, gentle stomach massage.',
+                'ayurvedic': 'Take Hingwashtak churna. Drink buttermilk with roasted cumin.',
+                'precautions': 'Avoid spicy, oily, and acidic foods, eat smaller meals.',
+                'diet': 'Eat light and bland foods, avoid fried and fatty foods.',
+                'if_not_working': 'If stomach pain persists or worsens, especially with vomiting or fever, consult a doctor.'
+            },
+            'anxiety': {
+                'medications': {
+                    'alprazolam': {
+                        'dosage': '0.25-0.5mg once or twice daily',
+                        'link': 'https://www.secondmedic.com/app/view-product/alprax-025-tablet'
+                    }
+                },
+                'home_remedies': 'Deep breathing exercises, meditation, chamomile tea.',
+                'ayurvedic': 'Brahmi powder with milk. Practice pranayama and yoga.',
+                'precautions': 'Practice deep breathing, avoid caffeine, engage in relaxing activities.',
+                'diet': 'Maintain balanced diet, avoid alcohol and caffeine, include omega-3 rich foods.',
+                'if_not_working': 'If symptoms persist or worsen, consult a mental health professional.'
             }
-        },
-        'precautions': 'Stay hydrated, take rest, avoid cold beverages.',
-        'diet': 'Eat light food, drink plenty of fluids, a  void spicy and fried foods.',
-        'if_not_working': 'If symptoms persist or worsen (e.g., high fever, trouble breathing), consult a doctor.'
-    },
-    'anxiety': {
-    'medications': {
-        'alprazolam': {
-            'dosage': '0.25-0.5mg once or twice daily',
-            'link': 'https://www.secondmedic.com/app/view-product/alprax-025-tablet'
         }
-    },
-    'precautions': 'Practice deep breathing, avoid caffeine, engage in relaxing activities, and try mindfulness exercises.',
-    'diet': 'Maintain a balanced diet, avoid alcohol and caffeine, include omega-3 rich foods like fish, and stay hydrated.',
-    'if_not_working': 'If symptoms persist or worsen (e.g., panic attacks, inability to function), consult a mental health professional.'
-}
-,
-    'cold': {
-        'medications': {
-            'antihistamine': {
-                'dosage': '10mg once daily',
-                'link':'https://www.google.com/search?q=antihistamine' 
-            },
-            'decongestant': {
-                'dosage': 'as per need',
-                'link': 'https://www.google.com/search?q=decongestant'
+        
+        self.general_responses = [
+            "I'm here to help you with your health concerns. Please describe your symptoms.",
+            "Welcome to Vaidyamitra! How can I assist you with your healthcare needs today?",
+            "I can help with health advice, home remedies, and Ayurvedic treatments. What's bothering you?",
+            "Please tell me about your symptoms, and I'll provide appropriate guidance.",
+            "I'm your healthcare assistant. How are you feeling today?"
+        ]
+    
+    def analyze_query(self, query):
+        query = query.lower().strip()
+        
+        # Greetings
+        if any(word in query for word in ['hello', 'hi', 'hey', 'namaste', 'namaskar']):
+            return {
+                'type': 'greeting',
+                'response': random.choice(self.general_responses)
             }
-        },
-        'precautions': 'Keep warm, avoid cold drinks, stay hydrated.',
-        'diet': 'Drink warm fluids, eat light soups, avoid dairy products.',
-        'if_not_working': 'If the cold persists for more than 10 days or symptoms worsen, consult a doctor.'
-    },
-    'headache': {
-        'medications': {
-            'ibuprofen': {
-                'dosage': '400mg every 8 hours',
-                'link': 'https://www.google.com/search?q=ibuprofen'
+        
+        # Find matching conditions
+        detected_conditions = []
+        for condition in self.conditions:
+            if condition in query or any(synonym in query for synonym in self.get_synonyms(condition)):
+                detected_conditions.append(condition)
+        
+        if detected_conditions:
+            return self.get_medical_advice(detected_conditions, query)
+        else:
+            return {
+                'type': 'general',
+                'response': "I understand you need medical guidance. Could you please describe your specific symptoms? For example: fever, headache, cough, cold, stomach pain, etc."
             }
-        },
-        'precautions': 'Avoid bright light, rest in a quiet environment.',
-        'diet': 'Stay hydrated, avoid caffeine and processed foods.',
-        'if_not_working': 'If the headache becomes severe or persists, consult a doctor.'
-    },
-    'stomach pain': {
-        'medications': {
-            'antacid': {
-                'dosage': 'as per need',
-                'link': 'https://www.google.com/search?q=antacid'
-            }
-        },
-        'precautions': 'Avoid spicy, oily, and acidic foods, eat smaller meals.',
-        'diet': 'Eat light and bland foods, avoid fried and fatty foods.',
-        'if_not_working': 'If stomach pain persists or worsens, especially with vomiting or fever, consult a doctor.'
-    },
-    'cough': {
-        'medications': {
-            'cough syrup': {
-                'dosage': 'Take 5ml 2-3 times daily',
-                'link': 'https://www.google.com/search?q=cough+syrup'
-            }
-        },
-        'precautions': 'Avoid cold air, drink warm fluids, avoid smoking.',
-        'diet': 'Consume warm soups and teas, avoid cold beverages, stay hydrated.',
-        'if_not_working': 'If the cough lasts more than 3 weeks or worsens, consult a doctor.'
-    },
-    'diarrhea': {
-        'medications': {
-            'oral rehydration salts': {
-                'dosage': 'as per need',
-                'link': 'https://www.google.com/search?q=oral+rehydration+salts'
-            },
-            'loperamide': {
-                'dosage': 'as directed',
-                'link': 'https://www.google.com/search?q=loperamide'
-            }
-        },
-        'precautions': 'Stay hydrated, avoid dehydration, wash hands frequently.',
-        'diet': 'Drink electrolyte solutions, eat bananas, rice, applesauce, and toast (BRAT diet). Avoid greasy and high-fiber foods.',
-        'if_not_working': 'If diarrhea persists for more than 2 days or causes dehydration, consult a doctor.'
-    },
-    'constipation': {
-        'medications': {
-            'fiber supplements': {
-                'dosage': 'as per need',
-                'link': 'https://www.google.com/search?q=fiber+supplements'
-            },
-            'laxative': {
-                'dosage': 'as directed',
-                'link': 'https://www.google.com/search?q=laxative'
-            }
-        },
-        'precautions': 'Increase water intake, exercise regularly.',
-        'diet': 'Eat high-fiber foods like fruits, vegetables, and whole grains. Avoid dairy and processed foods.',
-        'if_not_working': 'If constipation persists for more than a week or causes severe discomfort, consult a doctor.'
-    },
-    'hypertension': {
-        'medications': {
-            'amlodipine': {
-                'dosage': '5mg once daily',
-                'link': 'https://www.google.com/search?q=amlodipine'
-            },
-            'losartan': {
-                'dosage': '50mg once daily',
-                'link': 'https://www.google.com/search?q=losartan'
-            }
-        },
-        'precautions': 'Monitor blood pressure regularly, reduce salt intake, avoid stress.',
-        'diet': 'Eat potassium-rich foods (bananas, spinach), avoid salty and fatty foods, limit caffeine.',
-        'if_not_working': 'If blood pressure remains uncontrolled, consult a doctor.'
-    },
-    'diabetes': {
-        'medications': {
-            'metformin': {
-                'dosage': '500mg twice daily',
-                'link': 'https://www.apollopharmacy.in/medicine/metform-500mg-tablet?srsltid=AfmBOoqQVXcj-WqCC5W5fuVO6W6nyu2jFKx-RHG2u0ALY_AzR5FI8q1o'
-            },
-            'insulin': {
-                'dosage': 'as prescribed',
-                'link': 'https://www.apollopharmacy.in/medicine/ryzodeg-100units-ml-penfill-3ml?doNotTrack=true'
-            }
-        },
-        'precautions': 'Monitor blood sugar regularly, avoid sugary foods, exercise regularly.',
-        'diet': 'Eat a balanced diet with whole grains, lean protein, and vegetables. Avoid processed sugars and carbs.',
-        'if_not_working': 'If blood sugar remains uncontrolled, consult a doctor.'
-    },
-    'asthma': {
-        'medications': {
-            'inhaler': {
-                'dosage': 'as directed',
-                'link': 'https://www.google.com/search?q=asthma+inhaler'
-            },
-            'montelukast': {
-                'dosage': '10mg once daily',
-                'link': 'https://www.google.com/search?q=montelukast'
-            }
-        },
-        'precautions': 'Avoid allergens, use inhaler before exercise, avoid smoking.',
-        'diet': 'Eat anti-inflammatory foods (e.g., ginger, turmeric), avoid processed and fried foods.',
-        'if_not_working': 'If asthma attacks become more frequent or severe, consult a doctor.'
-    },
-    'allergies': {
-        'medications': {
-            'antihistamine': {
-                'dosage': '10mg once daily',
-                'link': 'https://www.google.com/search?q=antihistamine'
-            }
-        },
-        'precautions': 'Avoid known allergens, stay indoors during high pollen counts.',
-        'diet': 'Eat foods rich in quercetin (e.g., apples, berries), avoid dairy and sugary foods during allergy season.',
-        'if_not_working': 'If allergy symptoms worsen or cause trouble breathing, consult a doctor.'
-    }
-}
-
-
-        # Medicines that prevent interactions or support overall health
-        self.non_reactive_medications = {
-            'multivitamin': 'Take once daily to prevent deficiencies.',
-            'probiotic': 'Helps maintain gut health, especially with antibiotics.'
+    
+    def get_synonyms(self, condition):
+        synonyms = {
+            'fever': ['temperature', 'heat', 'hot', 'bukhar'],
+            'headache': ['head pain', 'migraine', 'sir dard'],
+            'cold': ['running nose', 'congestion', 'sardi'],
+            'cough': ['khansi', 'throat'],
+            'stomach pain': ['stomach ache', 'pet dard', 'abdominal pain'],
+            'anxiety': ['stress', 'tension', 'worry', 'chinta']
         }
-
-    def get_medications(self, conditions):
-        meds = {}
-        precautions = []
-        diet = []
-        if_not_working = []
-
+        return synonyms.get(condition, [])
+    
+    def get_medical_advice(self, conditions, query):
+        advice = {
+            'type': 'medical_advice',
+            'conditions': conditions,
+            'medications': {},
+            'home_remedies': [],
+            'ayurvedic': [],
+            'precautions': [],
+            'diet': [],
+            'if_not_working': []
+        }
+        
+        # Check if user specifically asks for home remedies or ayurvedic
+        wants_home_remedies = any(word in query for word in ['home remedy', 'natural', 'gharelu', 'desi'])
+        wants_ayurvedic = any(word in query for word in ['ayurvedic', 'ayurveda', 'herbal', 'traditional'])
+        
         for condition in conditions:
-            if condition in self.conditions:
-                condition_info = self.conditions[condition]
-                
-                # Add medications (ensuring no conflict)
-                for med, info in condition_info['medications'].items():
-                    if med not in meds:
-                        meds[med] = info['dosage']
-                        meds[f'{med}_link'] = info['link']  # Store the link separately with a unique key
-                
-                # Add precautions and diet
-                precautions.append(condition_info['precautions'])
-                diet.append(condition_info['diet'])
-                if_not_working.append(condition_info['if_not_working'])
+            condition_info = self.conditions[condition]
+            
+            # Add medications
+            for med, info in condition_info['medications'].items():
+                advice['medications'][med] = info
+            
+            # Add other advice
+            if wants_home_remedies or 'home_remedies' in condition_info:
+                advice['home_remedies'].append(condition_info.get('home_remedies', ''))
+            
+            if wants_ayurvedic or 'ayurvedic' in condition_info:
+                advice['ayurvedic'].append(condition_info.get('ayurvedic', ''))
+            
+            advice['precautions'].append(condition_info['precautions'])
+            advice['diet'].append(condition_info['diet'])
+            advice['if_not_working'].append(condition_info['if_not_working'])
         
-        return meds, precautions, diet , if_not_working
+        return advice
 
-    def suggest_medication(self, conditions):
-        medications, precautions, diet , if_not_working = self.get_medications(conditions)
-        
-        # Preventative non-reactive medications
-        prevent_reactions = self.non_reactive_medications
+# Helper functions
+def get_db_connection():
+    conn = sqlite3.connect('vaidyamitra.db')
+    conn.row_factory = sqlite3.Row
+    return conn
 
-        # Formatting the response
-        response = {
-            'medications': medications,
-            'precautions': precautions,
-            'diet': diet,
-            'prevent_reactions': prevent_reactions,
-            'if_not_working' : if_not_working
-        }
-        
-        return response
+def is_logged_in():
+    return 'user_id' in session
 
-# Flask routes
+def is_premium_user():
+    if not is_logged_in():
+        return False
+    conn = get_db_connection()
+    user = conn.execute('SELECT is_premium FROM users WHERE id = ?', (session['user_id'],)).fetchone()
+    conn.close()
+    return user['is_premium'] == 1 if user else False
+
+# Routes
 @app.route('/')
 def index():
-    return render_template('index.html')
-
-@app.route('/doctor')
-def doctor():
-    return render_template('doctor.html')
-
-@app.route('/style')
-def style():
-    return render_template('styles.css')
+    return render_template('index.html', logged_in=is_logged_in(), premium=is_premium_user())
 
 @app.route('/about')
 def about():
-    return render_template('about.html')
+    return render_template('about.html', logged_in=is_logged_in(), premium=is_premium_user())
 
-@app.route('/service')
-def service():
-    return render_template('service.html')
+@app.route('/services')
+def services():
+    return render_template('services.html', logged_in=is_logged_in(), premium=is_premium_user())
+
+@app.route('/doctors')
+def doctors():
+    conn = get_db_connection()
+    doctors_list = conn.execute('SELECT * FROM doctors ORDER BY rating DESC').fetchall()
+    conn.close()
+    return render_template('doctors.html', doctors=doctors_list, logged_in=is_logged_in(), premium=is_premium_user())
+
+@app.route('/govt-schemes')
+def govt_schemes():
+    conn = get_db_connection()
+    schemes = conn.execute('SELECT * FROM govt_schemes').fetchall()
+    conn.close()
+    return render_template('govt_schemes.html', schemes=schemes, logged_in=is_logged_in(), premium=is_premium_user())
 
 @app.route('/contact')
 def contact():
-    return render_template('contact.html')
+    return render_template('contact.html', logged_in=is_logged_in(), premium=is_premium_user())
 
-@app.route('/scheme')
-def scheme():
-    return render_template('govt_scheme.html')
-
-
-@app.route('/chat', methods=['POST'])
-def chat():
-    conditions_input = request.form.get('condition').lower()
-    conditions = [condition.strip() for condition in conditions_input.split(',')]
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        
+        conn = get_db_connection()
+        user = conn.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
+        conn.close()
+        
+        if user and check_password_hash(user['password_hash'], password):
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            session['is_premium'] = user['is_premium']
+            flash('Login successful! Welcome to Vaidyamitra.', 'success')
+            return redirect(url_for('index'))
+        else:
+            flash('Invalid username or password.', 'error')
     
-    chatbot = MedicalChatbot()
-    response = chatbot.suggest_medication(conditions)
+    return render_template('auth.html', action='login')
 
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    if request.method == 'POST':
+        username = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        password_hash = generate_password_hash(password)
+        
+        conn = get_db_connection()
+        try:
+            conn.execute('INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
+                        (username, email, password_hash))
+            conn.commit()
+            flash('Account created successfully! Please login.', 'success')
+            return redirect(url_for('login'))
+        except sqlite3.IntegrityError:
+            flash('Username or email already exists.', 'error')
+        finally:
+            conn.close()
+    
+    return render_template('auth.html', action='signup')
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash('You have been logged out successfully.', 'info')
+    return redirect(url_for('index'))
+
+@app.route('/upgrade-premium')
+def upgrade_premium():
+    if not is_logged_in():
+        return redirect(url_for('login'))
+    
+    conn = get_db_connection()
+    conn.execute('UPDATE users SET is_premium = 1 WHERE id = ?', (session['user_id'],))
+    conn.commit()
+    conn.close()
+    
+    session['is_premium'] = 1
+    flash('Congratulations! You are now a premium member.', 'success')
+    return redirect(url_for('index'))
+
+@app.route('/api/chat', methods=['POST'])
+def chat_api():
+    data = request.get_json()
+    message = data.get('message', '').strip()
+    
+    if not message:
+        return jsonify({'error': 'Message cannot be empty'}), 400
+    
+    chatbot = VaidyamitraChatbot()
+    response = chatbot.analyze_query(message)
+    
+    # Save chat history if user is logged in
+    if is_logged_in():
+        conn = get_db_connection()
+        conn.execute('INSERT INTO chat_history (user_id, message, response) VALUES (?, ?, ?)',
+                    (session['user_id'], message, json.dumps(response)))
+        conn.commit()
+        conn.close()
+    
     return jsonify(response)
 
+@app.route('/api/chat-history')
+def chat_history():
+    if not is_logged_in():
+        return jsonify({'error': 'Login required'}), 401
+    
+    conn = get_db_connection()
+    history = conn.execute(
+        'SELECT message, response, timestamp FROM chat_history WHERE user_id = ? ORDER BY timestamp DESC LIMIT 20',
+        (session['user_id'],)
+    ).fetchall()
+    conn.close()
+    
+    return jsonify([{
+        'message': row['message'],
+        'response': json.loads(row['response']),
+        'timestamp': row['timestamp']
+    } for row in history])
+
+@app.route('/api/voice-response', methods=['POST'])
+def voice_response():
+    """Generate voice response for premium users"""
+    if not is_premium_user():
+        return jsonify({'error': 'Premium subscription required for voice features'}), 403
+    
+    data = request.get_json()
+    text = data.get('text', '')
+    
+    # Here you would integrate with a text-to-speech service
+    # For now, returning success response
+    return jsonify({'success': True, 'message': 'Voice response generated'})
+
+@app.route('/contact-form', methods=['POST'])
+def contact_form():
+    name = request.form['name']
+    email = request.form['email']
+    phone = request.form['phone']
+    message = request.form['message']
+    
+    # Here you would typically save to database or send email
+    flash('Thank you for your message! We will get back to you soon.', 'success')
+    return redirect(url_for('contact'))
+
 if __name__ == '__main__':
-    app.run(port=8080 ,host='0.0.0.0')
+    init_db()
+    app.run(host='0.0.0.0', port=8080, debug=True)

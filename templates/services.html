@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - Vaidyamitra{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="page-hero" style="background: linear-gradient(135deg, var(--primary-gold), var(--sandalwood-brown)); color: white; padding: 80px 0; text-align: center;">
+    <div class="container">
+        <h1 style="font-family: var(--font-primary); font-size: 3rem; margin-bottom: 20px;" data-en="Our Healthcare Services" data-hi="हमारी स्वास्थ्य सेवाएं">Our Healthcare Services</h1>
+        <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;" data-en="Comprehensive healthcare solutions combining modern medicine with traditional Indian healing wisdom" data-hi="आधुनिक चिकित्सा को पारंपरिक भारतीय चिकित्सा ज्ञान के साथ मिलाने वाले व्यापक स्वास्थ्य समाधान">Comprehensive healthcare solutions combining modern medicine with traditional Indian healing wisdom</p>
+    </div>
+</section>
+
+<!-- Main Services -->
+<section class="main-services" style="padding: 80px 0; background: white;">
+    <div class="container">
+        <h2 class="section-title" data-en="Core Healthcare Services" data-hi="मुख्य स्वास्थ्य सेवाएं">Core Healthcare Services</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-top: 60px;">
+            <!-- AI Health Assistant -->
+            <div class="service-card" style="background: white; border-radius: 20px; padding: 40px; box-shadow: var(--shadow-medium); border-left: 5px solid var(--saffron); transition: var(--transition-medium);">
+                <div class="service-icon" style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--saffron), var(--turmeric)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <i class="fas fa-robot" style="font-size: 2.5rem; color: white;"></i>
+                </div>
+                
+                <h3 style="font-family: var(--font-primary); font-size: 1.6rem; color: var(--herbal-green); margin-bottom: 15px;" data-en="AI Health Assistant" data-hi="AI स्वास्थ्य सहायक">AI Health Assistant</h3>
+                
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;" data-en="Get instant health advice powered by artificial intelligence. Our smart chatbot analyzes symptoms and provides personalized recommendations including medications, home remedies, and traditional treatments." data-hi="कृत्रिम बुद्धिमत्ता द्वारा संचालित तत्काल स्वास्थ्य सलाह प्राप्त करें। हमारा स्मार्ट चैटबॉट लक्षणों का विश्लेषण करता है और दवाओं, घरेलू उपचार और पारंपरिक इलाज सहित व्यक्तिगत सिफारिशें प्रदान करता है।">Get instant health advice powered by artificial intelligence. Our smart chatbot analyzes symptoms and provides personalized recommendations including medications, home remedies, and traditional treatments.</p>
+                
+                <div class="service-features" style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="24/7 Available" data-hi="24/7 उपलब्ध">24/7 Available</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Bilingual Support" data-hi="द्विभाषी समर्थन">Bilingual Support</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Voice Commands" data-hi="आवाज़ कमांड">Voice Commands</span>
+                    </div>
+                </div>
+                
+                <button onclick="document.getElementById('chatbot-toggle').click()" class="service-btn" style="background: linear-gradient(45deg, var(--saffron), var(--turmeric)); color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-weight: 600; transition: var(--transition-fast);">
+                    <i class="fas fa-comments"></i>
+                    <span data-en="Try Now" data-hi="अभी करें">Try Now</span>
+                </button>
+            </div>
+            
+            <!-- Doctor Consultation -->
+            <div class="service-card" style="background: white; border-radius: 20px; padding: 40px; box-shadow: var(--shadow-medium); border-left: 5px solid var(--herbal-green); transition: var(--transition-medium);">
+                <div class="service-icon" style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--herbal-green), var(--deep-green)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <i class="fas fa-user-md" style="font-size: 2.5rem; color: white;"></i>
+                </div>
+                
+                <h3 style="font-family: var(--font-primary); font-size: 1.6rem; color: var(--herbal-green); margin-bottom: 15px;" data-en="Expert Doctor Consultation" data-hi="विशेषज्ञ डॉक्टर परामर्श">Expert Doctor Consultation</h3>
+                
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;" data-en="Connect with certified healthcare professionals across India. Browse profiles, check ratings, and book consultations with specialists in various medical fields for comprehensive care." data-hi="भारत भर के प्रमाणित स्वास्थ्य पेशेवरों से जुड़ें। व्यापक देखभाल के लिए विभिन्न चिकित्सा क्षेत्रों के विशेषज्ञों के साथ प्रोफाइल देखें, रेटिंग जांचें और परामर्श बुक करें।">Connect with certified healthcare professionals across India. Browse profiles, check ratings, and book consultations with specialists in various medical fields for comprehensive care.</p>
+                
+                <div class="service-features" style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Verified Doctors" data-hi="सत्यापित डॉक्टर">Verified Doctors</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Online & Offline" data-hi="ऑनलाइन और ऑफलाइन">Online & Offline</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Affordable Fees" data-hi="किफायती शुल्क">Affordable Fees</span>
+                    </div>
+                </div>
+                
+                <a href="{{ url_for('doctors') }}" class="service-btn" style="background: linear-gradient(45deg, var(--herbal-green), var(--deep-green)); color: white; border: none; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: var(--transition-fast); display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-stethoscope"></i>
+                    <span data-en="Find Doctors" data-hi="डॉक्टर खोजें">Find Doctors</span>
+                </a>
+            </div>
+            
+            <!-- Government Schemes -->
+            <div class="service-card" style="background: white; border-radius: 20px; padding: 40px; box-shadow: var(--shadow-medium); border-left: 5px solid var(--copper-tone); transition: var(--transition-medium);">
+                <div class="service-icon" style="width: 80px; height: 80px; background: linear-gradient(45deg, var(--copper-tone), var(--dark-copper)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                    <i class="fas fa-university" style="font-size: 2.5rem; color: white;"></i>
+                </div>
+                
+                <h3 style="font-family: var(--font-primary); font-size: 1.6rem; color: var(--herbal-green); margin-bottom: 15px;" data-en="Government Health Schemes" data-hi="सरकारी स्वास्थ्य योजनाएं">Government Health Schemes</h3>
+                
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;" data-en="Access comprehensive information about government healthcare schemes. Learn about eligibility, benefits, and application processes for various health insurance and welfare programs." data-hi="सरकारी स्वास्थ्य योजनाओं के बारे में व्यापक जानकारी प्राप्त करें। विभिन्न स्वास्थ्य बीमा और कल्याण कार्यक्रमों की पात्रता, लाभ और आवेदन प्रक्रिया के बारे में जानें।">Access comprehensive information about government healthcare schemes. Learn about eligibility, benefits, and application processes for various health insurance and welfare programs.</p>
+                
+                <div class="service-features" style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Complete Guide" data-hi="पूर्ण गाइड">Complete Guide</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Application Help" data-hi="आवेदन सहायता">Application Help</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--herbal-green);"></i>
+                        <span data-en="Direct Links" data-hi="सीधे लिंक">Direct Links</span>
+                    </div>
+                </div>
+                
+                <a href="{{ url_for('govt_schemes') }}" class="service-btn" style="background: linear-gradient(45deg, var(--copper-tone), var(--dark-copper)); color: white; border: none; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: var(--transition-fast); display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-file-alt"></i>
+                    <span data-en="View Schemes" data-hi="योजनाएं देखें">View Schemes</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Specialized Services -->
+<section class="specialized-services" style="padding: 80px 0; background: var(--cream);">
+    <div class="container">
+        <h2 class="section-title" data-en="Specialized Healthcare Services" data-hi="विशिष्ट स्वास्थ्य सेवाएं">Specialized Healthcare Services</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
+            <!-- Home Remedies -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--herbal-green), var(--deep-green)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-home" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Home Remedies" data-hi="घरेलू उपचार">Home Remedies</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Natural healing solutions using common household items and traditional Indian remedies." data-hi="सामान्य घरेलू वस्तुओं और पारंपरिक भारतीय उपचारों का उपयोग करके प्राकृतिक चिकित्सा समाधान।">Natural healing solutions using common household items and traditional Indian remedies.</p>
+            </div>
+            
+            <!-- Ayurvedic Treatments -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--saffron), var(--turmeric)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-leaf" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Ayurvedic Treatments" data-hi="आयुर्वेदिक उपचार">Ayurvedic Treatments</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Ancient Indian healing practices based on 5000+ years of traditional medicine wisdom." data-hi="5000+ वर्षों की पारंपरिक चिकित्सा बुद्धि पर आधारित प्राचीन भारतीय चिकित्सा प्रथाएं।">Ancient Indian healing practices based on 5000+ years of traditional medicine wisdom.</p>
+            </div>
+            
+            <!-- Diet & Nutrition -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--copper-tone), var(--dark-copper)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-utensils" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Diet & Nutrition" data-hi="आहार और पोषण">Diet & Nutrition</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Personalized dietary recommendations based on your health condition and traditional Indian nutrition principles." data-hi="आपकी स्वास्थ्य स्थिति और पारंपरिक भारतीय पोषण सिद्धांतों के आधार पर व्यक्तिगत आहार सिफारिशें।">Personalized dietary recommendations based on your health condition and traditional Indian nutrition principles.</p>
+            </div>
+            
+            <!-- Preventive Care -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--primary-gold), var(--sandalwood-brown)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-shield-alt" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Preventive Care" data-hi="बचाव की देखभाल">Preventive Care</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Proactive health measures and lifestyle guidance to prevent diseases and maintain wellness." data-hi="बीमारियों को रोकने और कल्याण बनाए रखने के लिए सक्रिय स्वास्थ्य उपाय और जीवनशैली मार्गदर्शन।">Proactive health measures and lifestyle guidance to prevent diseases and maintain wellness.</p>
+            </div>
+            
+            <!-- Mental Health -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--vermillion), var(--terracotta)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-brain" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Mental Wellness" data-hi="मानसिक स्वास्थ्य">Mental Wellness</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Support for stress, anxiety, and mental health through traditional meditation and modern therapy approaches." data-hi="पारंपरिक ध्यान और आधुनिक चिकित्सा दृष्टिकोण के माध्यम से तनाव, चिंता और मानसिक स्वास्थ्य के लिए सहायता।">Support for stress, anxiety, and mental health through traditional meditation and modern therapy approaches.</p>
+            </div>
+            
+            <!-- Emergency Guidance -->
+            <div class="specialty-card" style="background: white; padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-light); transition: var(--transition-medium);">
+                <div style="width: 60px; height: 60px; background: linear-gradient(45deg, var(--vermillion), var(--terracotta)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-ambulance" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+                <h4 style="color: var(--herbal-green); margin-bottom: 15px;" data-en="Emergency Guidance" data-hi="आपातकालीन मार्गदर्शन">Emergency Guidance</h4>
+                <p style="color: var(--gray); line-height: 1.6;" data-en="Immediate first-aid guidance and emergency response recommendations for critical situations." data-hi="गंभीर स्थितियों के लिए तत्काल प्राथमिक चिकित्सा मार्गदर्शन और आपातकालीन प्रतिक्रिया सिफारिशें।">Immediate first-aid guidance and emergency response recommendations for critical situations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Features -->
+<section class="premium-features" style="padding: 80px 0; background: linear-gradient(135deg, var(--herbal-green), var(--deep-green)); color: white;">
+    <div class="container">
+        <h2 style="font-family: var(--font-primary); font-size: 2.5rem; text-align: center; margin-bottom: 20px;" data-en="Premium Features" data-hi="प्रीमियम सुविधाएं">Premium Features</h2>
+        <p style="text-align: center; font-size: 1.1rem; opacity: 0.9; margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto;" data-en="Unlock advanced healthcare features with our premium subscription for enhanced health management" data-hi="बेहतर स्वास्थ्य प्रबंधन के लिए हमारी प्रीमियम सदस्यता के साथ उन्नत स्वास्थ्य सुविधाओं को अनलॉक करें">Unlock advanced healthcare features with our premium subscription for enhanced health management</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div class="premium-card" style="background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fas fa-microphone" style="font-size: 2rem; color: var(--turmeric);"></i>
+                    <h4 style="margin: 0;" data-en="Voice Assistant" data-hi="आवाज़ सहायक">Voice Assistant</h4>
+                </div>
+                <p style="opacity: 0.9; line-height: 1.6;" data-en="Complete voice-enabled interaction with Hindi and English speech recognition and text-to-speech responses." data-hi="हिंदी और अंग्रेजी भाषण पहचान और टेक्स्ट-टू-स्पीच प्रतिक्रियाओं के साथ पूर्ण आवाज़-सक्षम इंटरैक्शन।">Complete voice-enabled interaction with Hindi and English speech recognition and text-to-speech responses.</p>
+            </div>
+            
+            <div class="premium-card" style="background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fas fa-history" style="font-size: 2rem; color: var(--turmeric);"></i>
+                    <h4 style="margin: 0;" data-en="Health History" data-hi="स्वास्थ्य इतिहास">Health History</h4>
+                </div>
+                <p style="opacity: 0.9; line-height: 1.6;" data-en="Track your health journey with detailed chat history, recommendations, and progress monitoring." data-hi="विस्तृत चैट इतिहास, सिफारिशों और प्रगति निगरानी के साथ अपनी स्वास्थ्य यात्रा को ट्रैक करें।">Track your health journey with detailed chat history, recommendations, and progress monitoring.</p>
+            </div>
+            
+            <div class="premium-card" style="background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <i class="fas fa-user-md" style="font-size: 2rem; color: var(--turmeric);"></i>
+                    <h4 style="margin: 0;" data-en="Priority Support" data-hi="प्राथमिकता सहायता">Priority Support</h4>
+                </div>
+                <p style="opacity: 0.9; line-height: 1.6;" data-en="Get priority access to doctor consultations and faster response times for your health queries." data-hi="डॉक्टर परामर्श के लिए प्राथमिकता पहुंच और आपके स्वास्थ्य प्रश्नों के लिए तेज़ प्रतिक्रिया समय प्राप्त करें।">Get priority access to doctor consultations and faster response times for your health queries.</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            {% if not premium %}
+            <a href="{{ url_for('upgrade_premium') }}" class="btn" style="background: white; color: var(--herbal-green); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: var(--transition-fast);">
+                <i class="fas fa-crown"></i>
+                <span data-en="Upgrade to Premium" data-hi="प्रीमियम में अपग्रेड करें">Upgrade to Premium</span>
+            </a>
+            {% else %}
+            <div style="background: rgba(255, 255, 255, 0.2); padding: 15px 30px; border-radius: 30px; display: inline-flex; align-items: center; gap: 10px;">
+                <i class="fas fa-crown" style="color: var(--turmeric);"></i>
+                <span data-en="You are a Premium Member!" data-hi="आप एक प्रीमियम सदस्य हैं!">You are a Premium Member!</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="service-cta" style="padding: 80px 0; background: var(--ivory); text-align: center;">
+    <div class="container">
+        <h2 style="font-family: var(--font-primary); font-size: 2.5rem; color: var(--herbal-green); margin-bottom: 20px;" data-en="Ready to Start Your Health Journey?" data-hi="अपनी स्वास्थ्य यात्रा शुरू करने के लिए तैयार हैं?">Ready to Start Your Health Journey?</h2>
+        <p style="font-size: 1.2rem; color: var(--gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;" data-en="Join thousands of users who trust Vaidyamitra for their healthcare needs. Start with our AI assistant today!" data-hi="हजारों उपयोगकर्ताओं में शामिल हों जो अपनी स्वास्थ्य आवश्यकताओं के लिए वैद्यमित्र पर भरोसा करते हैं। आज ही हमारे AI सहायक से शुरुआत करें!">Join thousands of users who trust Vaidyamitra for their healthcare needs. Start with our AI assistant today!</p>
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <button onclick="document.getElementById('chatbot-toggle').click()" class="btn btn-primary">
+                <i class="fas fa-robot"></i>
+                <span data-en="Start Free Consultation" data-hi="मुफ्त परामर्श शुरू करें">Start Free Consultation</span>
+            </button>
+            
+            {% if not logged_in %}
+            <a href="{{ url_for('signup') }}" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i>
+                <span data-en="Create Account" data-hi="खाता बनाएं">Create Account</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.specialty-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.service-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.premium-card {
+    transition: var(--transition-medium);
+}
+
+.premium-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+    .page-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .service-card {
+        padding: 30px 25px;
+    }
+    
+    .specialty-card {
+        padding: 25px 20px;
+    }
+}
+</style>
+{% endblock %}
